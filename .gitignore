@@ -5,3 +5,4 @@ data/
 *.duckdb.wal
 logs/
 __pycache__/
+*.egg-info/
