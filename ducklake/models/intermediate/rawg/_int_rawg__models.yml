@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: int_rawg__games_genres
+    description: "Unnested game-to-genre mapping (1 row per game_id + genre_id)."
+    columns:
+      - name: game_genre_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: game_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_rawg__games')
+                field: game_id
+      - name: genre_id
+        data_tests:
+          - not_null
+  - name: int_rawg__games_platforms
+    description: "Unnested game-to-platform mapping (1 row per game_id + platform_id)."
+    columns:
+      - name: game_platform_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: game_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_rawg__games')
+                field: game_id
+      - name: platform_id
+        data_tests:
+          - not_null
+  - name: int_rawg__games_stores
+    description: "Unnested game-to-store mapping (1 row per game_id + store_id)."
+    columns:
+      - name: game_store_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: game_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_rawg__games')
+                field: game_id
+      - name: store_id
+        data_tests:
+          - not_null
+  - name: int_rawg__games_tags
+    description: "Unnested game-to-tag mapping (1 row per game_id + tag_id)."
+    columns:
+      - name: game_tag_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: game_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_rawg__games')
+                field: game_id
+      - name: tag_id
+        data_tests:
+          - not_null

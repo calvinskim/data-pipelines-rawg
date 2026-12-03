@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_rawg__games
+    description: "Cleaned, typed, and deduplicated RAWG games (1 row per game_id)."
+    columns:
+      - name: game_id
+        description: "Unique RAWG game identifier"
+        data_tests:
+          - unique
+          - not_null
+      - name: game_name
+        description: "Display title of the game"
+        data_tests:
+          - not_null
+      - name: game_slug
+        description: "URL-friendly identifier for the game"
+        data_tests:
+          - not_null
+      - name: ingested_at
+        description: "UTC timestamp of when the Bronze record was fetched"
+        data_tests:
+          - not_null

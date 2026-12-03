@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: rawg
+    description: "Raw video game JSON payloads extracted from the RAWG REST API"
+    tables:
+      - name: games
+        description: "Hive-partitioned Bronze JSON files from /api/games."
+        config:
+          external_location: "read_json_auto('../data/bronze/games/**/*.json', hive_partitioning=true, union_by_name=true)"
