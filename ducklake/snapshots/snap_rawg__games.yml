@@ -1,0 +1,9 @@
+snapshots:
+  - name: snap_rawg__games
+    description: "SCD Type 2 history of RAWG game dimension attributes tracked via source_updated_at."
+    relation: ref('dim_games')
+    config:
+      schema: snapshots
+      unique_key: game_id
+      strategy: timestamp
+      updated_at: source_updated_at

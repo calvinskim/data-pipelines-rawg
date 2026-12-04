@@ -1,0 +1,157 @@
+version: 2
+
+models:
+  - name: dim_games
+    description: "Conformed game dimension (1 row per game_id)."
+    columns:
+      - name: game_id
+        data_tests:
+          - unique
+          - not_null
+      - name: game_name
+        data_tests:
+          - not_null
+
+  - name: fct_game_metrics
+    description: "Game-level ratings, review, Metacritic, and engagement metrics."
+    columns:
+      - name: game_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_games')
+                field: game_id
+
+  - name: dim_genres
+    description: "Conformed genre dimension (1 row per genre_id)."
+    columns:
+      - name: genre_id
+        data_tests:
+          - unique
+          - not_null
+      - name: genre_name
+        data_tests:
+          - not_null
+
+  - name: bridge_game_genres
+    description: "Many-to-many bridge linking dim_games and dim_genres."
+    columns:
+      - name: game_genre_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: game_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_games')
+                field: game_id
+      - name: genre_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_genres')
+                field: genre_id
+
+  - name: dim_platforms
+    description: "Conformed platform dimension (1 row per platform_id)."
+    columns:
+      - name: platform_id
+        data_tests:
+          - unique
+          - not_null
+      - name: platform_name
+        data_tests:
+          - not_null
+
+  - name: bridge_game_platforms
+    description: "Many-to-many bridge linking dim_games and dim_platforms."
+    columns:
+      - name: game_platform_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: game_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_games')
+                field: game_id
+      - name: platform_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_platforms')
+                field: platform_id
+    
+  - name: dim_stores
+    description: "Conformed store dimension (1 row per store_id)."
+    columns:
+      - name: store_id
+        data_tests:
+          - unique
+          - not_null
+      - name: store_name
+        data_tests:
+          - not_null
+
+  - name: bridge_game_stores
+    description: "Many-to-many bridge linking dim_games and dim_stores."
+    columns:
+      - name: game_store_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: game_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_games')
+                field: game_id
+      - name: store_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_stores')
+                field: store_id
+
+  - name: dim_tags
+    description: "Conformed tag dimension (1 row per tag_id)."
+    columns:
+      - name: tag_id
+        data_tests:
+          - unique
+          - not_null
+      - name: tag_name
+        data_tests:
+          - not_null
+
+  - name: bridge_game_tags
+    description: "Many-to-many bridge linking dim_games and dim_tags."
+    columns:
+      - name: game_tag_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: game_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_games')
+                field: game_id
+      - name: tag_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_tags')
+                field: tag_id

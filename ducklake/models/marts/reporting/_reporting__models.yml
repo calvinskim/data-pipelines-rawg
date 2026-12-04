@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: rpt_genre_yearly_performance
+    description: "Yearly game counts, average ratings, Metacritic scores, and playtime by genre."
+    columns:
+      - name: genre_year_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: genre_id
+        data_tests:
+          - not_null
+      - name: release_year
+        data_tests:
+          - not_null
